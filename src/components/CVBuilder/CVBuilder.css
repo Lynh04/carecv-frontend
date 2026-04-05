@@ -1,0 +1,260 @@
+/* src/components/CVBuilder/CVBuilder.css */
+
+.cv-builder-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Toolbar */
+.cv-toolbar {
+    background: white;
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.toolbar-left, .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.toolbar-title { font-size: 18px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px; margin: 0;}
+.save-status { font-size: 13px; color: #64748b; display: flex; align-items: center; gap: 4px; font-weight: 500;}
+
+.color-picker-group { display: flex; align-items: center; gap: 8px; border-right: 1px solid #e2e8f0; padding-right: 20px; }
+.color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid white; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.color-dot.active { transform: scale(1.2); border-color: #0f172a; }
+
+.btn-tool { background: transparent; border: none; color: #475569; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; transition: 0.2s; }
+.btn-tool:hover { color: #0f172a; }
+
+/* Workspace Split Layout - CẬP NHẬT MỚI */
+.cv-workspace {
+    display: grid;
+    /* Cố định cột form trái 400px, nhường hết diện tích còn lại cho Preview */
+    grid-template-columns: 400px 1fr; 
+    gap: 24px;
+    align-items: flex-start;
+}
+
+/* Left Panel (Editor) */
+.cv-editor-panel {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: calc(100vh - 200px); 
+    overflow-y: auto;
+    padding-right: 8px;
+}
+.cv-editor-panel::-webkit-scrollbar { width: 6px; }
+.cv-editor-panel::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+.accordion-section {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: all 0.3s ease;
+}
+.accordion-section.active { border-color: #cbd5e1; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); }
+
+.accordion-header {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background: white;
+    user-select: none;
+}
+.accordion-header:hover { background: #f8fafc; }
+.accordion-title { font-size: 16px; font-weight: 700; color: #1e293b; margin: 0; }
+
+.accordion-body { padding: 0 24px 24px 24px; border-top: 1px solid #f1f5f9; padding-top: 20px; }
+
+/* Form Styles */
+.form-row { display: flex; gap: 16px; }
+.form-group { flex: 1; margin-bottom: 16px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px; }
+.form-group input, .textarea-full { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 14px; outline: none; transition: 0.2s; background: #f8fafc; }
+.form-group input:focus, .textarea-full:focus { border-color: #2563eb; background: white; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+.textarea-full { resize: vertical; }
+
+.btn-ai-generate { background: linear-gradient(to right, #eff6ff, #f3e8ff); color: #6366f1; border: 1px solid #e0e7ff; width: 100%; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: 0.2s; margin-bottom: 16px; }
+.btn-ai-generate:hover { background: #e0e7ff; }
+
+.item-block { background: #f8fafc; border: 1px solid #e2e8f0; padding: 16px; border-radius: 12px; margin-bottom: 16px; }
+.item-block-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.item-block-header h4 { font-size: 14px; font-weight: 700; color: #334155; margin: 0; }
+.btn-delete { background: white; border: 1px solid #fca5a5; color: #ef4444; width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.btn-delete:hover { background: #fef2f2; }
+
+.btn-add-item { background: transparent; border: 2px dashed #cbd5e1; color: #475569; width: 100%; padding: 12px; border-radius: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.btn-add-item:hover { border-color: #94a3b8; color: #0f172a; background: white; }
+
+.text-ai-hint { font-size: 11px; color: #8b5cf6; font-weight: 600; }
+
+/* Right Panel (A4 Preview) - CẬP NHẬT MỚI */
+.cv-preview-panel {
+    background: #cbd5e1;
+    padding: 24px 0; /* Giảm padding hai bên để có thêm chỗ */
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Để tờ giấy bắt đầu từ mép trên */
+    overflow-y: auto;
+    overflow-x: hidden; /* Cấm cuộn ngang */
+    height: calc(100vh - 200px);
+}
+
+/* KHU VỰC CHỨA TỜ A4 (Xử lý Scale) */
+#cv-print-area {
+    transform-origin: top center;
+    transform: scale(0.9); /* Thu nhỏ tờ A4 lại 90% để nhìn trọn vẹn */
+    margin-bottom: -10%; /* Bù lại khoảng trắng dưới đáy do bị thu nhỏ */
+    transition: transform 0.3s ease;
+}
+
+.cv-a4-paper {
+    background: white;
+    width: 210mm; /* Kích thước chuẩn A4 */
+    min-height: 297mm;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    padding: 15mm;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #333;
+}
+
+/* Kiểu dáng chữ trong CV A4 */
+.cv-header { text-align: center; border-bottom: 2px solid; padding-bottom: 12px; margin-bottom: 20px; transition: border-color 0.3s; }
+.cv-name { font-size: 24pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 4px 0; transition: color 0.3s; }
+.cv-job-title { font-size: 14pt; font-weight: 600; color: #555; margin: 0 0 10px 0; }
+.cv-contact-info { font-size: 10pt; color: #666; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.cv-contact-info span::after { content: " | "; margin-left: 12px; color: #ccc; }
+.cv-contact-info span:last-child::after { content: ""; }
+
+.cv-section { margin-bottom: 20px; }
+.cv-section-title { font-size: 14pt; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid #eee; padding-bottom: 4px; margin: 0 0 12px 0; transition: color 0.3s; }
+.cv-text-content { font-size: 10.5pt; line-height: 1.5; color: #444; text-align: justify; margin: 0; }
+
+.cv-item { margin-bottom: 12px; }
+.cv-item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.cv-item-title { font-size: 11pt; font-weight: 700; color: #222; margin: 0; }
+.cv-item-date { font-size: 10pt; font-style: italic; color: #666; }
+
+
+/* MODAL CHỌN MẪU CV (GIỮ NGUYÊN) */
+.template-modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999; padding: 20px;
+}
+
+.template-modal-card {
+    background: #f8fafc; width: 100%; max-width: 1000px;
+    border-radius: 24px; padding: 32px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+    max-height: 90vh; overflow-y: auto;
+}
+
+.template-modal-card::-webkit-scrollbar { width: 8px; }
+.template-modal-card::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+.template-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; }
+.template-modal-title { font-size: 24px; font-weight: 800; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 8px; }
+.btn-close-modal { background: #e2e8f0; border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; color: #475569; font-weight: bold; font-size: 16px; }
+.btn-close-modal:hover { background: #fca5a5; color: #ef4444; }
+
+.template-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+
+.template-card {
+    background: white; border: 2px solid #e2e8f0; border-radius: 16px; padding: 20px;
+    cursor: pointer; transition: all 0.2s; text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+}
+
+.template-card:hover { border-color: #2563eb; transform: translateY(-4px); box-shadow: 0 10px 25px rgba(37, 99, 235, 0.1); }
+.template-card.selected { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
+
+.template-icon-box { width: 64px; height: 64px; background: #f1f5f9; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: #64748b; }
+.template-card.selected .template-icon-box { background: #2563eb; color: white; }
+
+.template-name { font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 8px 0; }
+.template-desc { font-size: 12px; color: #64748b; margin: 0 0 12px 0; line-height: 1.5; }
+.template-tag { background: #e0e7ff; color: #4338ca; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; display: inline-block; }
+
+
+@media (max-width: 1366px) {
+    .cv-workspace {
+        grid-template-columns: 360px 1fr; /* Thu nhỏ cột form đi một chút */
+    }
+    #cv-print-area {
+        transform: scale(0.8); /* Thu nhỏ CV xuống 80% */
+        margin-bottom: -20%;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden; 
+    }
+    
+    #cv-print-area, #cv-print-area * {
+        visibility: visible; 
+    }
+    
+    #cv-print-area {
+        transform: scale(1) !important; /* Bắt buộc trả về 100% khi in */
+        margin-bottom: 0;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 210mm;
+        margin: 0;
+        padding: 0;
+        box-shadow: none; 
+    }
+
+    @page {
+        margin: 0; 
+        size: A4 portrait;
+    }
+}
+.template-modal-header button {
+    background-color: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #64748b !important;
+    border-radius: 50% !important;
+    transition: all 0.2s ease-in-out !important;
+    outline: none !important;
+}
+
+/* Hiệu ứng khi di chuột (Hover) vào nút X: Nền đỏ nhạt, icon đổi màu đỏ */
+.template-modal-header button:hover {
+    background-color: #fee2e2 !important; 
+    color: #ef4444 !important; 
+    transform: scale(1.1); /* Phóng to lên một chút cho đẹp */
+}
+
+.template-modal-header button svg {
+    width: 28px !important;
+    height: 28px !important;
+    stroke-width: 2.5px !important;
+}

@@ -1,0 +1,350 @@
+/* src/pages/LoginPage.css */
+/* ============================================================ */
+/* CareCV Premium Authentication Pages (Login & Register)       */
+/* ============================================================ */
+
+/* --- 1. LAYOUT CHÍNH (SPLIT SCREEN) --- */
+.auth-page-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background-color: #ffffff;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Panel Trái: Form Đăng nhập/Đăng ký */
+.auth-form-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px;
+    position: relative;
+    z-index: 10;
+    background: #ffffff;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 440px;
+    animation: fadeSlideUp 0.6s ease-out forwards;
+}
+
+/* Panel Phải: Branding & Hình ảnh (SaaS Style) */
+.auth-branding-panel {
+    flex: 1.2;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    color: white;
+}
+
+/* Abstract AI Background Pattern */
+.auth-branding-panel::before {
+    content: '';
+    position: absolute;
+    top: -20%; left: -10%; width: 70%; height: 70%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 60%);
+    border-radius: 50%;
+}
+.auth-branding-panel::after {
+    content: '';
+    position: absolute;
+    bottom: -20%; right: -10%; width: 80%; height: 80%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 60%);
+    border-radius: 50%;
+}
+
+.branding-content {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+    margin: 0 auto;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.branding-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 32px;
+    backdrop-filter: blur(4px);
+}
+
+.branding-title {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.branding-desc {
+    font-size: 16px;
+    color: #94a3b8;
+    line-height: 1.7;
+    margin-bottom: 48px;
+}
+
+.branding-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.feature-item-auth {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.feature-icon-auth {
+    color: #38bdf8;
+}
+
+/* --- 2. HEADER & TEXT TRONG FORM --- */
+.auth-logo-top {
+    display: none; /* Chỉ hiện trên mobile */
+    height: 32px;
+    margin-bottom: 40px;
+}
+
+.auth-header {
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+.auth-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* --- 3. PREMIUM FORM INPUTS --- */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    color: #94a3b8;
+    transition: color 0.3s;
+}
+
+.input-field {
+    width: 100%;
+    /* Thêm !important và chỉnh lề: Trái 44px (cho icon), Phải 48px (cho mắt) */
+    padding: 14px 48px 14px 44px !important; 
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #0f172a;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    /* Rất quan trọng: Ép input không bị phình to khi thêm padding */
+    box-sizing: border-box !important; 
+}
+
+.input-field::placeholder { color: #94a3b8; }
+
+.input-field:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    outline: none;
+}
+
+.input-field:focus + .input-icon, 
+.input-field:not(:placeholder-shown) + .input-icon {
+    color: #2563eb; /* Đổi màu icon khi focus hoặc có chữ */
+}
+
+.btn-icon-right {
+    position: absolute;
+    right: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    transition: color 0.2s;
+}
+
+.btn-icon-right:hover { color: #475569; }
+
+/* --- 4. BUTTONS & LINKS --- */
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.checkbox-custom {
+    width: 16px; height: 16px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+}
+
+.link-text {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+.link-text:hover { color: #1d4ed8; text-decoration: underline; }
+
+.btn-primary-auth {
+    width: 100%;
+    background-color: #2563eb;
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary-auth:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+}
+
+/* --- 5. SOCIAL LOGIN SEPARATOR --- */
+.divider-auth {
+    margin: 32px 0;
+    position: relative;
+    text-align: center;
+}
+.divider-auth::before {
+    content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background-color: #e2e8f0; z-index: 1;
+}
+.divider-auth span {
+    position: relative; z-index: 2; background-color: white; padding: 0 16px; color: #64748b; font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+}
+
+.social-login-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.btn-social-auth {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px;
+    background-color: white; cursor: pointer; font-weight: 600; font-size: 14px; color: #334155;
+    transition: all 0.2s;
+}
+.btn-social-auth:hover { background-color: #f8fafc; border-color: #94a3b8; }
+.btn-social-auth img { height: 20px; }
+
+.auth-footer-text {
+    text-align: center; margin-top: 32px; font-size: 15px; color: #475569;
+}
+
+/* --- 6. SUCCESS MODAL (Giữ nguyên từ code cũ) --- */
+.success-modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center; z-index: 9999;
+    opacity: 0; animation: fadeIn 0.3s forwards;
+}
+.success-modal-card {
+    background: white; padding: 40px; border-radius: 24px; text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); max-width: 400px; width: 90%;
+    transform: scale(0.9); animation: popIn 0.3s 0.1s forwards;
+}
+.success-icon-wrapper {
+    width: 80px; height: 80px; background: #dcfce7; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;
+}
+.success-modal-title { font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+.success-modal-text { color: #64748b; font-size: 15px; margin-bottom: 24px; }
+.countdown-bar-bg { background: #e2e8f0; height: 6px; border-radius: 4px; overflow: hidden; width: 100%; }
+.countdown-bar-fill { background: #10b981; height: 100%; transition: width 1s linear; }
+
+/* ANIMATIONS & RESPONSIVE */
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { to { transform: scale(1); } }
+
+@media (max-width: 900px) {
+    .auth-branding-panel { display: none; } /* Ẩn panel branding trên mobile/tablet */
+    .auth-logo-top { display: block; } /* Hiện logo rời */
+    .auth-form-panel { padding: 24px; justify-content: flex-start; padding-top: 60px; }
+}
+.btn-back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-left: -12px; /* Để icon căn thẳng lề với các ô input bên dưới */
+    transition: all 0.3s ease;
+    width: fit-content;
+}
+
+.btn-back-home:hover {
+    color: #0f172a;
+    background-color: #f1f5f9;
+    transform: translateX(-4px); /* Hiệu ứng trượt mũi tên sang trái siêu mượt */
+}
