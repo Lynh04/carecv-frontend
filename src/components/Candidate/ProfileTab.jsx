@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Edit2, UploadCloud, Eye, Download, Trash2, ChevronRight, Clock, CheckCircle2, Building2, Camera, Calendar, FileText, XCircle, X, User, Phone, MapPin, DollarSign, Briefcase, Target, ShieldCheck, Sparkles } from 'lucide-react';
-import axios from 'axios';
+import api from '../../api';
 import { ModernITTemplate, StandardTemplate, CreativeTemplate, SolidTemplate, MinimalTemplate, ElegantTemplate } from '../CVBuilder/templates/CVTemplates';
 
 const ProfileTab = ({ openOnboarding, userPrefs, currentUser, setCurrentUser, goToCVBuilder }) => {
@@ -37,7 +37,7 @@ const ProfileTab = ({ openOnboarding, userPrefs, currentUser, setCurrentUser, go
 
   const fetchMyCVs = async () => {
       try {
-          const res = await axios.get(`http://127.0.0.1:8000/api/cv/list/${currentUser.id}`);
+          const res = await api.get(`/api/cv/list/${currentUser.id}`);
           setMyCVs(res.data);
       } catch (error) {
           console.error("Lỗi lấy danh sách CV:", error);
@@ -48,7 +48,7 @@ const ProfileTab = ({ openOnboarding, userPrefs, currentUser, setCurrentUser, go
 
   const fetchApplications = async () => {
       try {
-          const res = await axios.get(`http://127.0.0.1:8000/api/candidate/applications/${currentUser.id}`);
+          const res = await api.get(`/api/candidate/applications/${currentUser.id}`);
           setApplications(res.data);
       } catch (error) {
           console.error("Lỗi lấy lịch sử ứng tuyển:", error);
@@ -60,7 +60,7 @@ const ProfileTab = ({ openOnboarding, userPrefs, currentUser, setCurrentUser, go
   const handleSaveProfile = async () => {
       setIsSavingProfile(true);
       try {
-          await axios.put(`http://127.0.0.1:8000/api/candidate/profile/${currentUser.id}`, profileData);
+          await api.put(`/api/candidate/profile/${currentUser.id}`, profileData);
           
           const updatedUser = { ...currentUser, full_name: profileData.full_name, phone: profileData.phone };
           localStorage.setItem('user', JSON.stringify(updatedUser));
@@ -78,7 +78,7 @@ const ProfileTab = ({ openOnboarding, userPrefs, currentUser, setCurrentUser, go
   const handleDeleteCV = async (cvId) => {
       if (!window.confirm("Bạn có chắc chắn muốn xóa CV này?")) return;
       try {
-          await axios.delete(`http://127.0.0.1:8000/api/cv/delete/${cvId}`);
+          await api.delete(`/api/cv/delete/${cvId}`);
           setMyCVs(myCVs.filter(cv => cv.id !== cvId));
           alert("Đã xóa CV thành công!");
       } catch (error) {
@@ -104,7 +104,7 @@ const ProfileTab = ({ openOnboarding, userPrefs, currentUser, setCurrentUser, go
 
     try {
         setIsUploading(true);
-        const response = await axios.post('http://127.0.0.1:8000/api/upload/avatar', formData, {
+        const response = await api.post('/api/upload/avatar', formData, {
             headers: { 'Content-Type': 'multipart/form-data' }
         });
         const newAvatarUrl = response.data.avatar_url;
@@ -375,6 +375,9 @@ const ProfileTab = ({ openOnboarding, userPrefs, currentUser, setCurrentUser, go
             <button className="btn-outline-dash" style={{ width: '100%', marginTop: '24px' }} onClick={() => setIsEditProfileModalOpen(true)}>
                 Chỉnh sửa cá nhân
             </button>
+            <Link to="/cai-dat-tai-khoan" className="btn-outline-dash" style={{ width: '100%', marginTop: '12px', textDecoration: 'none', display: 'inline-block', textAlign: 'center' }}>
+                Cài đặt tài khoản
+            </Link>
           </div>
 
           <div className="preferences-card">

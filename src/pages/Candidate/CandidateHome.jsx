@@ -4,11 +4,11 @@ import { useNavigate } from 'react-router-dom';
 import { UserCircle, LogOut, Settings, BrainCircuit, ChevronDown, FileText } from 'lucide-react';
 import './CandidateHome.css';
 
-import DashboardTab from '../components/Candidate/DashboardTab';
-import ProfileTab from '../components/Candidate/ProfileTab';
-import OnboardingModal from '../components/Candidate/OnboardingModal';
-import CVBuilder from '../components/CVBuilder/CVBuilder';
-import FindJobTab from '../components/Candidate/FindJobTab';
+import DashboardTab from '../../components/Candidate/DashboardTab';
+import ProfileTab from '../../components/Candidate/ProfileTab';
+import OnboardingModal from '../../components/Candidate/OnboardingModal';
+import CVBuilder from '../../components/CVBuilder/CVBuilder';
+import FindJobTab from '../../components/Candidate/FindJobTab';
 
 const CandidateHome = () => {
   const navigate = useNavigate();

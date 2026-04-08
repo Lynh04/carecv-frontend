@@ -8,9 +8,9 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, User, CheckCircle2, Bot, Target, AlertCircle, Briefcase, GraduationCap, ArrowLeft } from 'lucide-react';
-import axios from 'axios';
+import api from '../../api';
 import './LoginPage.css';
-import logoCareCV from '../assets/Logo.jpg'; 
+import logoCareCV from '../../assets/Logo.jpg'; 
 
 // =========================================================================
 // THÀNH PHẦN KIỂM TRA ĐỘ MẠNH MẬT KHẨU
@@ -92,14 +92,14 @@ const RegisterPage = () => {
         setIsSubmitting(true);
         try {
             // Đã sửa localhost thành 127.0.0.1
-            const response = await axios.post('http://127.0.0.1:8000/api/register', { 
+            const response = await api.post('/api/register', { 
                 fullName, 
                 email, 
                 password, 
                 role: selectedRole 
             });
-            alert(`Tuyệt vời! ${response.data.message || 'Tài khoản đã được tạo thành công.'}`); 
-            navigate('/dang-nhap?registered=true'); 
+            alert(`Tuyệt vời! ${response.data.message || 'Tài khoản đã được tạo thành công.'} Vui lòng kiểm tra email để xác nhận tài khoản.`); 
+            navigate('/dang-nhap?registered=true');
         } catch (error) {
             if (error.response && error.response.data) {
                 setErrors({ ...errors, server: error.response.data.detail || 'Email này có thể đã tồn tại trong hệ thống.' });

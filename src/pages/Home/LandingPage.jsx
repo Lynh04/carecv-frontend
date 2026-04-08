@@ -8,7 +8,7 @@
 import React, { useEffect } from 'react';
 // ĐÃ BỔ SUNG useNavigate
 import { Link, useNavigate } from 'react-router-dom';
-import logoCareCV from '../assets/Logo.jpg'; 
+import logoCareCV from '../../assets/Logo.jpg'; 
 import { 
     Bot, FileSearch, TrendingUp, Sparkles, Building2, Users, Search, Target, CheckCircle, 
     Timer, UsersRound, DollarSign, BrainCircuit, Mic, Award, FileUser, Rocket 

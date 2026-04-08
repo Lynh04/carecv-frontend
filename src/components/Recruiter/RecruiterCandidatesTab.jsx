@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api';
 import {
     Filter, Search, BrainCircuit, Mail, FileText, X, Printer, Sparkles,
     SlidersHorizontal, EyeOff, User, Send, CheckCircle2, Clock, ChevronDown,
@@ -88,14 +88,14 @@ const RecruiterCandidatesTab = ({ currentUser }) => {
 
     const fetchApplications = async () => {
         try {
-            const res = await axios.get(`http://127.0.0.1:8000/api/recruiter/applications/${currentUser.id}`);
+            const res = await api.get(`/api/recruiter/applications/${currentUser.id}`);
             setApplications(res.data);
         } catch (error) { }
     };
 
     const fetchJobs = async () => {
         try {
-            const res = await axios.get(`http://127.0.0.1:8000/api/jobs/list/${currentUser.id}`);
+            const res = await api.get(`/api/jobs/list/${currentUser.id}`);
             setJobs(res.data);
         } catch (error) { }
     };
@@ -164,7 +164,7 @@ const RecruiterCandidatesTab = ({ currentUser }) => {
             const exp = Array.isArray(cv.experience) ? cv.experience.map(e => `${e.position} ${e.description}`).join(' ') : '';
             const cvText = `${cv.summary || ''} ${skills} ${exp}`;
 
-            const res = await axios.post('http://127.0.0.1:8000/api/explain-score', {
+            const res = await api.post('/api/explain-score', {
                 jd_text: jdText,
                 cv_text: cvText,
                 match_score: app.match_score,
@@ -212,12 +212,12 @@ const RecruiterCandidatesTab = ({ currentUser }) => {
         const targetStatus = EMAIL_TEMPLATES[selectedTemplate].targetStatus;
 
         try {
-            await axios.patch(`http://127.0.0.1:8000/api/applications/${emailingApp.id}/status`, {
+            await api.patch(`/api/applications/${emailingApp.id}/status`, {
                 status: targetStatus
             });
 
             try {
-                await axios.post('http://127.0.0.1:8000/api/recruiter/send-email', {
+                await api.post('/api/recruiter/send-email', {
                     application_id: emailingApp.id,
                     to_email: emailingApp.candidate_email,
                     subject: emailData.subject,

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import axios from 'axios';
+import api from '../../api';
 import { Sparkles, Search, Users, Edit3, Eye, X, Plus, MapPin, Briefcase, DollarSign, Clock, Star } from 'lucide-react';
 
 const VN_PROVINCES = [
@@ -77,7 +77,7 @@ const RecruiterJobsTab = ({ currentUser, goToCandidates }) => {
 
   const fetchJobs = async () => {
     try {
-      const res = await axios.get(`http://127.0.0.1:8000/api/jobs/list/${currentUser.id}`);
+      const res = await api.get(`/api/jobs/list/${currentUser.id}`);
       setJobs(res.data);
     } catch (error) {}
   };
@@ -147,7 +147,7 @@ const RecruiterJobsTab = ({ currentUser, goToCandidates }) => {
   const toggleJobStatus = async (jobId, currentStatus) => {
     const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
     try {
-        await axios.patch(`http://127.0.0.1:8000/api/jobs/status/${jobId}`, { status: newStatus });
+        await api.patch(`/api/jobs/status/${jobId}`, { status: newStatus });
         fetchJobs();
     } catch (error) {
         alert("Lỗi đổi trạng thái");
@@ -164,7 +164,7 @@ const RecruiterJobsTab = ({ currentUser, goToCandidates }) => {
         expected_competencies: aiConfig.expected_competencies, actual_benefits: aiConfig.selected_benefits.join(', '),
         tone: aiConfig.tone, language: aiConfig.language, jargon_level: aiConfig.jargon_level
       };
-      const res = await axios.post('http://127.0.0.1:8000/api/ai/generate-jd', payload);
+      const res = await api.post('/api/ai/generate-jd', payload);
       const data = res.data.data;
       setFormData(prev => ({
         ...prev, 
@@ -188,10 +188,10 @@ const RecruiterJobsTab = ({ currentUser, goToCandidates }) => {
       const payload = { ...formData, salary_range: finalSalary };
       
       if (editingJobId) {
-          await axios.put(`http://127.0.0.1:8000/api/jobs/update/${editingJobId}`, payload);
+          await api.put(`/api/jobs/update/${editingJobId}`, payload);
       } else {
           payload.recruiter_id = currentUser.id;
-          await axios.post('http://127.0.0.1:8000/api/jobs/create', payload);
+          await api.post('/api/jobs/create', payload);
       }
       setIsModalOpen(false);
       fetchJobs();

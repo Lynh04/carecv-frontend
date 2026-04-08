@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api';
 import { 
   BriefcaseBusiness, Users, CheckCircle2, ArrowRight, 
   MapPin, Star, Bookmark, LineChart, Sparkles, Plus, TrendingUp 
@@ -23,7 +23,7 @@ const RecruiterDashboardTab = ({ currentUser, goToJobs, goToCandidates }) => {
 
   const fetchStats = async () => {
     try {
-      const res = await axios.get(`http://127.0.0.1:8000/api/recruiter/dashboard-stats/${currentUser.id}`);
+      const res = await api.get(`/api/recruiter/dashboard-stats/${currentUser.id}`);
       setStats(res.data);
     } catch (error) {
       console.error("Không thể lấy dữ liệu thống kê:", error);

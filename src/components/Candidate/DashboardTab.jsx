@@ -1,6 +1,5 @@
-// src/components/Candidate/DashboardTab.jsx
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api';
 import { BrainCircuit, Briefcase, CheckCircle2, TrendingUp, ChevronRight, MapPin, DollarSign, Clock, Sparkles, Building2, X, Send, Bookmark, Target, ShieldCheck, Flame, ArrowRight, Activity, Loader2 } from 'lucide-react';
 
 const DashboardTab = ({ goToJobs, currentUser, goToCVBuilder }) => {
@@ -40,7 +39,7 @@ const DashboardTab = ({ goToJobs, currentUser, goToCVBuilder }) => {
   const fetchDashboardData = async () => {
     try {
       setIsLoading(true);
-      const res = await axios.get(`http://127.0.0.1:8000/api/candidate/${currentUser.id}/dashboard`);
+      const res = await api.get(`/api/candidate/${currentUser.id}/dashboard`);
       setDashboardData(res.data);
     } catch (error) {
       console.error("Lỗi lấy dữ liệu dashboard:", error);
@@ -51,7 +50,7 @@ const DashboardTab = ({ goToJobs, currentUser, goToCVBuilder }) => {
 
   const fetchAllJobsDetail = async () => {
     try {
-      const res = await axios.get('http://127.0.0.1:8000/api/jobs/public');
+      const res = await api.get('/api/jobs/public');
       const data = Array.isArray(res.data) ? res.data : (res.data?.data || []);
       setAllJobs(data);
     } catch (error) {
@@ -61,7 +60,7 @@ const DashboardTab = ({ goToJobs, currentUser, goToCVBuilder }) => {
 
   const fetchMyCVs = async () => {
     try {
-      const res = await axios.get(`http://127.0.0.1:8000/api/cv/list/${currentUser.id}`);
+      const res = await api.get(`/api/cv/list/${currentUser.id}`);
       setMyCVs(res.data || []);
     } catch (error) {
       console.error("Lỗi lấy danh sách CV:", error);
@@ -70,7 +69,7 @@ const DashboardTab = ({ goToJobs, currentUser, goToCVBuilder }) => {
 
   const fetchApplications = async () => {
     try {
-        const res = await axios.get(`http://127.0.0.1:8000/api/candidate/applications/${currentUser.id}`);
+        const res = await api.get(`/api/candidate/applications/${currentUser.id}`);
         setAllApplications(res.data);
         setRecentActivities(res.data.slice(0, 5)); // Cắt 5 cái mới nhất cho Timeline
     } catch (error) {
@@ -94,7 +93,7 @@ const DashboardTab = ({ goToJobs, currentUser, goToCVBuilder }) => {
     try {
         if (applyMethod === 'system') {
             if (!selectedCvId) return alert("Vui lòng chọn 1 bản CV để ứng tuyển!");
-            await axios.post('http://127.0.0.1:8000/api/jobs/apply', {
+            await api.post('/api/jobs/apply', {
                 job_id: selectedJob.id, 
                 candidate_id: currentUser.id, 
                 cv_id: parseInt(selectedCvId)
@@ -106,7 +105,7 @@ const DashboardTab = ({ goToJobs, currentUser, goToCVBuilder }) => {
             formData.append('candidate_id', currentUser.id);
             formData.append('file', uploadFile);
 
-            await axios.post('http://127.0.0.1:8000/api/jobs/apply-pdf', formData, {
+            await api.post('/api/jobs/apply-pdf', formData, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
         }

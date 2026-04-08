@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, ArrowLeft, ShieldCheck, ArrowRight, KeyRound } from 'lucide-react';
-import axios from 'axios'; // Đã thêm axios
+import api from '../../api';
 import './LoginPage.css'; 
-import logoCareCV from '../assets/Logo.jpg';
+import logoCareCV from '../../assets/Logo.jpg';
 
 const ForgotPasswordPage = () => {
     const navigate = useNavigate();
@@ -16,7 +16,7 @@ const ForgotPasswordPage = () => {
         
         try {
             // Gọi API thật
-            const res = await axios.post('http://127.0.0.1:8000/api/auth/forgot-password', { email });
+            const res = await api.post('/api/auth/forgot-password', { email });
             
             // Lưu email lại để trang OTP còn biết gửi cho ai
             localStorage.setItem('reset_email', email);

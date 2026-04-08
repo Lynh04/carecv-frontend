@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShieldCheck, ArrowLeft, ArrowRight, MailOpen, RefreshCw } from 'lucide-react';
-import axios from 'axios';
+import api from '../../api';
 import './LoginPage.css'; 
 import './VerifyOTPPage.css';
-import logoCareCV from '../assets/Logo.jpg'; 
+import logoCareCV from '../../assets/Logo.jpg'; 
 
 const VerifyOTPPage = () => {
     const navigate = useNavigate();
@@ -42,7 +42,7 @@ const VerifyOTPPage = () => {
     const handleResendOTP = async () => {
         setIsResending(true);
         try {
-            await axios.post('http://127.0.0.1:8000/api/auth/forgot-password', { email });
+            await api.post('/api/auth/forgot-password', { email });
             alert("Mã OTP mới đã được gửi! Vui lòng kiểm tra email.");
         } catch (error) {
             alert("Lỗi khi gửi lại mã, vui lòng thử lại!");
@@ -65,7 +65,7 @@ const VerifyOTPPage = () => {
 
         try {
             // GỌI API VERIFY OTP
-            await axios.post('http://127.0.0.1:8000/api/auth/verify-otp', { 
+            await api.post('/api/auth/verify-otp', { 
                 email: email, 
                 otp: otpCode 
             });

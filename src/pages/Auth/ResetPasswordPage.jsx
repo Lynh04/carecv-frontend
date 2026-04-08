@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Lock, Eye, EyeOff, ArrowLeft, ShieldCheck, ArrowRight } from 'lucide-react';
-import axios from 'axios'; // Import axios
+import api from '../../api';
 import './LoginPage.css'; 
-import logoCareCV from '../assets/Logo.jpg'; 
+import logoCareCV from '../../assets/Logo.jpg'; 
 
 const PasswordStrengthMeter = ({ password }) => {
     const calculateStrength = (pass) => {
@@ -69,7 +69,7 @@ const ResetPasswordPage = () => {
         setIsSubmitting(true);
         try {
             // GỌI API BACKEND THẬT
-            const response = await axios.post('http://127.0.0.1:8000/api/auth/reset-password', {
+            const response = await api.post('/api/auth/reset-password', {
                 email: email,
                 otp: otp,
                 new_password: password

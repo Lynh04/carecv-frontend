@@ -2,10 +2,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, CheckCircle2, Bot, Sparkles, AlertCircle, ArrowRight, ShieldCheck, Zap, ArrowLeft } from 'lucide-react';
-import axios from 'axios';
+import api from '../../api';
 import { GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google';
 import './LoginPage.css';
-import logoCareCV from '../assets/Logo.jpg'; 
+import logoCareCV from '../../assets/Logo.jpg'; 
 
 const FormInput = ({ label, icon: Icon, type, placeholder, value, onChange, error, rightElement }) => {
     return (
@@ -107,14 +107,14 @@ const LoginPageContent = () => {
         e.preventDefault(); 
         if (!validateForm()) return; 
 
-        setIsSubmitting(true);
         try {
-            // Đã sửa localhost thành 127.0.0.1
-            const response = await axios.post('http://127.0.0.1:8000/api/login', { email, password });
-            const userData = response.data.user;
+            const response = await api.post('/api/login', { email, password });
+            const { user: userData, access_token, refresh_token } = response.data;
             
-            // Lưu thông tin người dùng vào LocalStorage
+            // Lưu thông tin vào LocalStorage
             localStorage.setItem('user', JSON.stringify(userData));
+            localStorage.setItem('access_token', access_token);
+            localStorage.setItem('refresh_token', refresh_token);
 
             let route = '/';
             if (userData.role === 'candidate') route = '/candidate-home';
@@ -134,12 +134,13 @@ const LoginPageContent = () => {
     const loginWithGoogle = useGoogleLogin({
         onSuccess: async (tokenResponse) => {
             try {
-                // Đã sửa localhost thành 127.0.0.1
-                const res = await axios.post('http://127.0.0.1:8000/api/auth/google', { token: tokenResponse.access_token });
-                const userData = res.data.user;
+                const res = await api.post('/api/auth/google', { token: tokenResponse.access_token, role: 'candidate' });
+                const { user: userData, access_token, refresh_token } = res.data;
                 
-                // Lưu thông tin người dùng vào LocalStorage
+                // Lưu thông tin vào LocalStorage
                 localStorage.setItem('user', JSON.stringify(userData));
+                localStorage.setItem('access_token', access_token);
+                localStorage.setItem('refresh_token', refresh_token);
                 
                 let route = userData.role === 'recruiter' ? '/recruiter-home' : '/candidate-home';
                 setTargetRoute(route);
@@ -225,8 +226,9 @@ const LoginPageContent = () => {
 };
 
 const LoginPage = () => {
+    const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
     return (
-        <GoogleOAuthProvider clientId="1029069023034-gbmdlmtatblr1estds4tsjhm5o7evk7e.apps.googleusercontent.com">
+        <GoogleOAuthProvider clientId={googleClientId}>
             <LoginPageContent />
         </GoogleOAuthProvider>
     );

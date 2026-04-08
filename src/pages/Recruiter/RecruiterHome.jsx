@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { Bell, LogOut, Building, BrainCircuit, ChevronDown } from 'lucide-react';
 import './RecruiterHome.css';
 
-import RecruiterDashboardTab from '../components/Recruiter/RecruiterDashboardTab';
-import RecruiterJobsTab from '../components/Recruiter/RecruiterJobsTab';
-import RecruiterCandidatesTab from '../components/Recruiter/RecruiterCandidatesTab';
-import RecruiterProfileTab from '../components/Recruiter/RecruiterProfileTab';
+import RecruiterDashboardTab from '../../components/Recruiter/RecruiterDashboardTab';
+import RecruiterJobsTab from '../../components/Recruiter/RecruiterJobsTab';
+import RecruiterCandidatesTab from '../../components/Recruiter/RecruiterCandidatesTab';
+import RecruiterProfileTab from '../../components/Recruiter/RecruiterProfileTab';
 
 const RecruiterHome = () => {
   const navigate = useNavigate();

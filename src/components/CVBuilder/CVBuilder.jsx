@@ -1,6 +1,6 @@
 // src/components/CVBuilder/CVBuilder.jsx
 import React, { useState, useEffect, useRef } from 'react';
-import axios from 'axios';
+import api from '../../api';
 import { 
     Sparkles, Download, LayoutTemplate, Palette, ChevronDown, ChevronUp, 
     Plus, Trash2, Edit2, Laptop, FileText, Paintbrush, 
@@ -56,7 +56,7 @@ const CVBuilder = ({ currentUser }) => {
 
     const fetchSavedCVs = async () => {
         try {
-            const res = await axios.get(`http://127.0.0.1:8000/api/cv/list/${currentUser.id}`);
+            const res = await api.get(`/api/cv/list/${currentUser.id}`);
             setSavedCVs(res.data);
         } catch (error) {
             console.error("Lỗi lấy danh sách CV:", error);
@@ -106,7 +106,7 @@ const CVBuilder = ({ currentUser }) => {
                 theme_color: themeColor,
                 cv_data: cvData
             };
-            const res = await axios.post('http://127.0.0.1:8000/api/cv/save', payload);
+            const res = await api.post('/api/cv/save', payload);
             if (!currentCvId) setCurrentCvId(res.data.cv_id); 
             fetchSavedCVs(); 
             alert(res.data.message);
@@ -133,7 +133,7 @@ const CVBuilder = ({ currentUser }) => {
                 user_profile: currentUser || {}
             };
 
-            const res = await axios.post('http://127.0.0.1:8000/api/ai/chat-cv', payload);
+            const res = await api.post('/api/ai/chat-cv', payload);
             const { ai_reply, updated_cv_data } = res.data.data;
 
             setChatMessages(prev => [...prev, { sender: 'ai', text: ai_reply }]);

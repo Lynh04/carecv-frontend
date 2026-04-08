@@ -1,6 +1,6 @@
 // src/components/Candidate/OnboardingModal.jsx
 import React, { useState } from 'react';
-import axios from 'axios'; // BẮT BUỘC PHẢI IMPORT AXIOS
+import api from '../../api';
 import { Target, Rocket, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 
 const OnboardingModal = ({ userPrefs, setUserPrefs, closeModal }) => {
@@ -15,7 +15,7 @@ const OnboardingModal = ({ userPrefs, setUserPrefs, closeModal }) => {
         if (!currentUser) return alert("Không tìm thấy thông tin đăng nhập!");
 
         // 1. Gửi API lưu xuống Database
-        await axios.post('http://127.0.0.1:8000/api/onboarding', {
+        await api.post('/api/onboarding', {
             user_id: currentUser.id,
             category: userPrefs.category,
             location: userPrefs.location,

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import axios from 'axios';
+import api from '../../api';
 import {
     Search, MapPin, DollarSign, Building2, Clock, Send, X,
     Filter, ChevronLeft, ChevronRight, Loader2, Bookmark, Briefcase,
@@ -103,7 +103,7 @@ const FindJobTab = ({ currentUser, goToCVBuilder }) => {
     const fetchJobs = async () => {
         setIsLoading(true);
         try {
-            const res = await axios.get('http://127.0.0.1:8000/api/jobs/public');
+            const res = await api.get('/api/jobs/public');
             const data = Array.isArray(res.data) ? res.data : (res.data?.data || []);
             const reversedData = [...data].reverse();
             setJobs(reversedData);
@@ -117,7 +117,7 @@ const FindJobTab = ({ currentUser, goToCVBuilder }) => {
 
     const fetchMyCVs = async () => {
         try {
-            const res = await axios.get(`http://127.0.0.1:8000/api/cv/list/${currentUser.id}`);
+            const res = await api.get(`/api/cv/list/${currentUser.id}`);
             setMyCVs(res.data || []);
         } catch (error) {
             console.error("Lỗi lấy danh sách CV:", error);
@@ -238,7 +238,7 @@ const FindJobTab = ({ currentUser, goToCVBuilder }) => {
         if (applyMethod === 'system') {
             // NẾU DÙNG CV HỆ THỐNG
             if (!selectedCvId) return alert("Vui lòng chọn 1 bản CV để ứng tuyển!");
-            await axios.post('http://127.0.0.1:8000/api/jobs/apply', {
+            await api.post('/api/jobs/apply', {
                 job_id: selectedJob.id, 
                 candidate_id: currentUser.id, 
                 cv_id: parseInt(selectedCvId)
@@ -252,7 +252,7 @@ const FindJobTab = ({ currentUser, goToCVBuilder }) => {
             formData.append('file', uploadFile);
 
             // Gọi API mới dành riêng cho PDF
-            await axios.post('http://127.0.0.1:8000/api/jobs/apply-pdf', formData, {
+            await api.post('/api/jobs/apply-pdf', formData, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
         }

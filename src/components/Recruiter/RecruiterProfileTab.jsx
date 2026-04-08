@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import axios from 'axios';
+import { Link } from 'react-router-dom';
+import api from '../../api';
 import { Camera, Building2, MapPin, Globe, Phone, FileText, Save } from 'lucide-react';
 
 const RecruiterProfileTab = ({ currentUser, setCurrentUser }) => {
@@ -27,7 +28,7 @@ const RecruiterProfileTab = ({ currentUser, setCurrentUser }) => {
 
     try {
         setIsUploading(true);
-        const response = await axios.post('http://127.0.0.1:8000/api/upload/avatar', uploadData, {
+        const response = await api.post('/api/upload/avatar', uploadData, {
             headers: { 'Content-Type': 'multipart/form-data' }
         });
         const updatedUser = { ...currentUser, avatar_url: response.data.avatar_url };
@@ -44,7 +45,7 @@ const RecruiterProfileTab = ({ currentUser, setCurrentUser }) => {
   const handleSaveProfile = async () => {
       setIsSaving(true);
       try {
-          await axios.post('http://127.0.0.1:8000/api/recruiter/profile', {
+          await api.post('/api/recruiter/profile', {
               user_id: currentUser.id,
               ...formData
           });
@@ -96,6 +97,9 @@ const RecruiterProfileTab = ({ currentUser, setCurrentUser }) => {
             <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', fontSize: '13px', color: '#64748b', background: '#f1f5f9', padding: '10px', borderRadius: '8px' }}>
                 Tham gia từ: <strong>{formatDate(currentUser?.created_at)}</strong>
             </div>
+            <Link to="/cai-dat-tai-khoan" style={{ display: 'inline-block', width: '100%', marginTop: '16px', padding: '12px', background: '#f1f5f9', color: '#475569', textDecoration: 'none', borderRadius: '8px', textAlign: 'center', fontWeight: 600, transition: 'all 0.2s' }}>
+                Cài đặt tài khoản
+            </Link>
         </div>
 
         <div style={{ background: 'white', padding: '32px', borderRadius: '20px', border: '1px solid #e2e8f0', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
